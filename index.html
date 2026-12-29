@@ -1,2 +1,207 @@
-# ardaas-website
-ARDAAS Immigration Service Official Website
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ARDAAS Immigration Service</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f5f7fc;color:#17243b}
+header{background:#101d38;color:white;padding:18px 16px}
+nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.logo{font-size:20px;font-weight:bold}
+.logo span{color:#b9a0ff}
+nav a{color:white;text-decoration:none;font-size:13px;margin:5px}
+select{padding:9px;border-radius:7px;border:0}
+.hero{padding:65px 20px;text-align:center;color:white;background:linear-gradient(135deg,#111e3b,#44318b)}
+.hero h1{font-size:32px;margin-bottom:15px}
+.hero p{line-height:1.7;color:#e4e6f5}
+.btn{display:inline-block;background:#a58aff;color:#111b32;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin:18px 5px}
+section{padding:42px 18px;max-width:1050px;margin:auto}
+.heading{text-align:center;font-size:26px;margin-bottom:25px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
+.card{background:white;padding:22px 15px;border-radius:13px;text-align:center;box-shadow:0 4px 15px #17243b12}
+.card h3{color:#33276f;margin:10px 0}
+.card p{font-size:13px;line-height:1.6;color:#596579}
+.icon{font-size:32px}
+.notice{background:#fff2df;border-left:4px solid #d18b26;padding:17px;border-radius:8px;line-height:1.6;margin:20px 0}
+form{background:white;padding:22px;border-radius:13px;box-shadow:0 4px 15px #17243b12}
+label{display:block;font-size:14px;font-weight:bold;margin:13px 0 7px}
+input,textarea,form select{width:100%;padding:12px;border:1px solid #d7dce8;border-radius:7px;font-size:15px}
+.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:17px 0}
+.check input{width:auto;margin-top:3px}
+.submit{width:100%;background:#382878;color:white;padding:14px;border:0;border-radius:8px;font-size:16px;font-weight:bold}
+.contact{background:#101d38;color:white;text-align:center;padding:35px 15px}
+.contact a{color:#c7b5ff;text-decoration:none;line-height:2}
+footer{text-align:center;background:#0a1429;color:#cbd1df;padding:20px;font-size:12px}
+.small{font-size:12px;color:#667085;line-height:1.6;margin-top:12px}
+@media(max-width:500px){.hero h1{font-size:27px}nav{justify-content:center}.logo{width:100%;text-align:center}}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">ARDAAS <span>IMMIGRATION</span></div>
+<div>
+<a href="#home">Home</a>
+<a href="#services">Services</a>
+<a href="#jobs">Jobs</a>
+<a href="#apply">Apply</a>
+</div>
+<select id="language" aria-label="Choose language">
+<option>English</option>
+<option>हिंदी</option>
+<option>ਪੰਜਾਬੀ</option>
+</select>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h1>Build Your Future Beyond Borders</h1>
+<p>Professional Immigration & Recruitment Consultancy</p>
+<p>Work Visa | Study Visa | Tourist Visa</p>
+<a href="#services" class="btn">Explore Services</a>
+<a href="#apply" class="btn">Apply Now</a>
+</div>
+
+<section id="services">
+<h2 class="heading">Our Visa Services</h2>
+<div class="cards">
+<div class="card"><div class="icon">💼</div><h3>Work Visa</h3><p>Explore employment and work permit opportunities.</p></div>
+<div class="card"><div class="icon">🎓</div><h3>Study Visa</h3><p>Explore international education opportunities.</p></div>
+<div class="card"><div class="icon">✈️</div><h3>Tourist Visa</h3><p>Enquire about international travel visas.</p></div>
+</div>
+</section>
+
+<section>
+<h2 class="heading">Choose Your Destination</h2>
+<div class="cards">
+<div class="card"><div class="icon">🇦🇪</div><h3>UAE</h3><p>Dubai, Abu Dhabi and other Emirates.</p></div>
+<div class="card"><div class="icon">🌍</div><h3>Europe</h3><p>Explore available European opportunities.</p></div>
+<div class="card"><div class="icon">🌎</div><h3>Western Countries</h3><p>UK, Canada, Australia, USA and New Zealand.</p></div>
+</div>
+</section>
+
+<section id="jobs">
+<h2 class="heading">Job Opportunities</h2>
+<div class="card">
+<div class="icon">👨‍💼</div>
+<h3>International Recruitment</h3>
+<p>Enquire about current job vacancies, eligibility, salary and requirements.</p>
+<a href="#apply" class="btn">Submit Your CV</a>
+</div>
+</section>
+
+<section id="apply">
+<h2 class="heading">Candidate Application</h2>
+<div class="notice">
+<strong>IMPORTANT: SERVICE CHARGES APPLICABLE</strong><br>
+We do not offer free consultancy services. Applicable charges and terms will be explained before you decide to proceed. No visa or job guarantee is offered.
+</div>
+
+<form id="applicationForm">
+<label>Full Name *</label>
+<input id="name" required placeholder="Enter your full name">
+
+<label>Phone Number *</label>
+<input id="phone" type="tel" required placeholder="Enter your phone number">
+
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Enter your email">
+
+<label>Application Type *</label>
+<select id="type" required>
+<option value="">Select service</option>
+<option>Work Visa</option>
+<option>Study Visa</option>
+<option>Tourist Visa</option>
+<option>Job Application</option>
+</select>
+
+<label>Preferred Country *</label>
+<select id="country" required>
+<option value="">Select country</option>
+<option>UAE</option>
+<option>Europe</option>
+<option>UK</option>
+<option>Canada</option>
+<option>Australia</option>
+<option>USA</option>
+<option>New Zealand</option>
+<option>Other</option>
+</select>
+
+<label>Education</label>
+<input id="education" placeholder="Your qualification">
+
+<label>Work Experience</label>
+<input id="experience" placeholder="Your experience">
+
+<label>Upload CV / Resume</label>
+<input id="cv" type="file" accept=".pdf,.doc,.docx">
+
+<label>Upload Passport (Optional)</label>
+<input id="passport" type="file" accept=".pdf,.jpg,.jpeg,.png">
+
+<label>Are you ready to discuss applicable service charges?</label>
+<select id="budget" required>
+<option value="">Select answer</option>
+<option>Yes, I am ready</option>
+<option>I want to know the charges first</option>
+</select>
+
+<div class="check">
+<input type="checkbox" id="terms" required>
+<span>I have read and understood that service charges may apply. I understand that visa approval and employment are not guaranteed.</span>
+</div>
+
+<button class="submit" type="submit">Continue on WhatsApp</button>
+<p class="small">This is an initial enquiry form. Your CV and passport are not automatically uploaded or stored by this demo. You can attach your CV manually in WhatsApp.</p>
+</form>
+</section>
+
+<div class="contact" id="contact">
+<h2>Contact ARDAAS IMMIGRATION SERVICE</h2>
+<p>UAE WhatsApp</p>
+<a href="https://wa.me/971556032734">+971 55 603 2734</a>
+<p>India Contact</p>
+<a href="tel:+919877815474">+91 98778 15474</a>
+</div>
+
+<footer>
+<p>ARDAAS IMMIGRATION SERVICE</p>
+<p>Professional Immigration & Recruitment Consultancy</p>
+<p>© 2026 ARDAAS. All Rights Reserved.</p>
+</footer>
+
+<script>
+document.getElementById("applicationForm").addEventListener("submit",function(e){
+e.preventDefault();
+
+const name=document.getElementById("name").value.trim();
+const phone=document.getElementById("phone").value.trim();
+const type=document.getElementById("type").value;
+const country=document.getElementById("country").value;
+const education=document.getElementById("education").value;
+const experience=document.getElementById("experience").value;
+const budget=document.getElementById("budget").value;
+
+const message=
+"ARDAAS IMMIGRATION SERVICE - New Enquiry\n"+
+"Name: "+name+"\n"+
+"Phone: "+phone+"\n"+
+"Service: "+type+"\n"+
+"Country: "+country+"\n"+
+"Education: "+education+"\n"+
+"Experience: "+experience+"\n"+
+"Charges readiness: "+budget;
+
+window.open("https://wa.me/971556032734?text="+encodeURIComponent(message),"_blank");
+});
+</script>
+
+</body>
+</html>
