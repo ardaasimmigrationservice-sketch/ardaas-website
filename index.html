@@ -1,42 +1,242 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ARDAAS Immigration Service</title>
+<meta name="theme-color" content="#091326">
+<title>ARDAAS IMMIGRATION SERVICE | EST. 2025</title>
 
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#f5f7fc;color:#17243b}
-header{background:#101d38;color:white;padding:18px 16px}
-nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.logo{font-size:20px;font-weight:bold}
-.logo span{color:#b9a0ff}
-nav a{color:white;text-decoration:none;font-size:13px;margin:5px}
-select{padding:9px;border-radius:7px;border:0}
-.hero{padding:65px 20px;text-align:center;color:white;background:linear-gradient(135deg,#111e3b,#44318b)}
-.hero h1{font-size:32px;margin-bottom:15px}
-.hero p{line-height:1.7;color:#e4e6f5}
-.btn{display:inline-block;background:#a58aff;color:#111b32;padding:13px 22px;border-radius:8px;text-decoration:none;font-weight:bold;margin:18px 5px}
-section{padding:42px 18px;max-width:1050px;margin:auto}
-.heading{text-align:center;font-size:26px;margin-bottom:25px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:15px}
-.card{background:white;padding:22px 15px;border-radius:13px;text-align:center;box-shadow:0 4px 15px #17243b12}
-.card h3{color:#33276f;margin:10px 0}
-.card p{font-size:13px;line-height:1.6;color:#596579}
-.icon{font-size:32px}
-.notice{background:#fff2df;border-left:4px solid #d18b26;padding:17px;border-radius:8px;line-height:1.6;margin:20px 0}
-form{background:white;padding:22px;border-radius:13px;box-shadow:0 4px 15px #17243b12}
-label{display:block;font-size:14px;font-weight:bold;margin:13px 0 7px}
-input,textarea,form select{width:100%;padding:12px;border:1px solid #d7dce8;border-radius:7px;font-size:15px}
-.check{display:flex;gap:10px;align-items:flex-start;font-size:13px;line-height:1.5;margin:17px 0}
-.check input{width:auto;margin-top:3px}
-.submit{width:100%;background:#382878;color:white;padding:14px;border:0;border-radius:8px;font-size:16px;font-weight:bold}
-.contact{background:#101d38;color:white;text-align:center;padding:35px 15px}
-.contact a{color:#c7b5ff;text-decoration:none;line-height:2}
-footer{text-align:center;background:#0a1429;color:#cbd1df;padding:20px;font-size:12px}
-.small{font-size:12px;color:#667085;line-height:1.6;margin-top:12px}
-@media(max-width:500px){.hero h1{font-size:27px}nav{justify-content:center}.logo{width:100%;text-align:center}}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{
+  font-family:Arial,sans-serif;
+  color:#fff;
+  background:#081326;
+  min-height:100vh;
+  line-height:1.6;
+}
+
+/* Fixed illuminated night-city background */
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-2;
+  background:
+    linear-gradient(rgba(4,12,29,.62),rgba(4,12,29,.78)),
+    url("https://images.unsplash.com/photo-1538428494232-9c0d8a3ab403?auto=format&fit=crop&w=2000&q=85")
+    center center/cover no-repeat;
+}
+body::after{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:-1;
+  background:linear-gradient(135deg,rgba(10,26,55,.22),rgba(35,14,53,.20));
+  pointer-events:none;
+}
+
+/* Glass design */
+.glass{
+  background:rgba(13,26,51,.48);
+  border:1px solid rgba(255,255,255,.20);
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+  box-shadow:0 12px 38px rgba(0,0,0,.24);
+  border-radius:18px;
+}
+
+/* Header and logo */
+header{
+  position:relative;
+  z-index:10;
+  padding:12px 15px;
+  background:rgba(4,13,30,.78);
+  border-bottom:1px solid rgba(255,255,255,.17);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+}
+nav{
+  max-width:1150px;
+  margin:auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:13px;
+}
+.brand{display:flex;align-items:center;gap:10px}
+.logo-symbol{
+  width:65px;height:65px;flex-shrink:0;
+  filter:drop-shadow(0 0 10px rgba(155,198,255,.45));
+}
+.brand-text{
+  font-size:16px;font-weight:800;
+  line-height:1.25;letter-spacing:.8px;
+}
+.brand-text span{
+  display:block;color:#c6dcff;
+  font-size:11px;letter-spacing:3px;margin-top:5px;
+}
+.navlinks{display:flex;flex-wrap:wrap;gap:13px}
+.navlinks a{
+  color:#fff;text-decoration:none;font-size:13px;
+}
+.navlinks a:hover{color:#b9d9ff}
+#language{
+  padding:10px;border-radius:8px;
+  border:1px solid #c8d9f2;
+  background:#fff;color:#17243b;
+  font-size:14px;max-width:145px;
+}
+
+/* Hero */
+.hero{
+  max-width:1100px;margin:35px auto;padding:70px 20px;
+  text-align:center;
+  background:rgba(12,24,48,.43);
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:22px;
+  backdrop-filter:blur(13px);
+  -webkit-backdrop-filter:blur(13px);
+  box-shadow:0 15px 45px rgba(0,0,0,.25);
+}
+.est{
+  color:#c9dfff;font-size:12px;
+  letter-spacing:4px;margin-bottom:17px;
+}
+.hero h1{
+  font-size:clamp(29px,5vw,48px);
+  line-height:1.2;margin-bottom:17px;
+  text-shadow:0 3px 15px #000;
+}
+.hero p{color:#e3ebf8;margin:8px 0}
+.btn{
+  display:inline-block;
+  background:linear-gradient(135deg,#e0efff,#91b9ed);
+  color:#10203b;padding:12px 21px;
+  border-radius:9px;text-decoration:none;
+  font-weight:bold;margin:17px 5px 0;
+  box-shadow:0 5px 18px rgba(0,0,0,.2);
+}
+
+/* Sections and cards */
+section{
+  max-width:1050px;margin:28px auto;padding:35px 20px;
+  background:rgba(12,24,48,.48);
+  border:1px solid rgba(255,255,255,.19);
+  border-radius:20px;
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  box-shadow:0 12px 35px rgba(0,0,0,.22);
+}
+.heading{
+  text-align:center;font-size:26px;
+  margin-bottom:25px;color:#e7f0ff;
+}
+.cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:17px;
+}
+.card{
+  background:rgba(255,255,255,.105);
+  border:1px solid rgba(255,255,255,.20);
+  padding:21px 15px;border-radius:15px;
+  text-align:center;transition:.25s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  background:rgba(255,255,255,.16);
+}
+.card h3{color:#cce1ff;margin:10px 0}
+.card p{font-size:13px;line-height:1.7;color:#e1e9f6}
+.icon{font-size:33px}
+
+/* Destination images */
+.destination-card{padding:0;overflow:hidden}
+.destination-card img{
+  display:block;width:100%;height:175px;
+  object-fit:cover;background:#182943;
+}
+.destination-card h3{padding:0 10px}
+.destination-card p{padding:0 12px 17px}
+
+/* Notice */
+.notice{
+  background:rgba(255,190,95,.13);
+  border:1px solid rgba(255,207,130,.55);
+  border-left:4px solid #ffc66e;
+  padding:17px;border-radius:10px;
+  line-height:1.7;margin:20px 0;color:#fff0d7;
+}
+
+/* Application form */
+form{
+  background:rgba(255,255,255,.10);
+  border:1px solid rgba(255,255,255,.20);
+  padding:22px;border-radius:15px;
+}
+label{
+  display:block;font-size:14px;font-weight:bold;
+  margin:14px 0 7px;color:#e7efff;
+}
+input,form select{
+  width:100%;padding:12px;
+  border:1px solid rgba(255,255,255,.35);
+  border-radius:8px;font-size:15px;
+  background:rgba(255,255,255,.96);
+  color:#17243b;
+}
+.check{
+  display:flex;gap:10px;align-items:flex-start;
+  font-size:13px;line-height:1.6;
+  margin:18px 0;color:#e6edfa;
+}
+.check input{width:auto;margin-top:5px}
+.submit{
+  width:100%;background:linear-gradient(135deg,#d9ebff,#91b9ed);
+  color:#10203b;padding:14px;border:0;
+  border-radius:9px;font-size:16px;
+  font-weight:bold;cursor:pointer;
+}
+.small{font-size:12px;color:#d4deed;line-height:1.7;margin-top:13px}
+
+/* Contact and footer */
+.contact{
+  max-width:1050px;margin:28px auto;padding:35px 18px;
+  text-align:center;background:rgba(7,17,36,.78);
+  border:1px solid rgba(255,255,255,.20);
+  border-radius:18px;
+  backdrop-filter:blur(15px);
+  -webkit-backdrop-filter:blur(15px);
+}
+.contact h2{margin-bottom:17px}
+.contact p{color:#d7e4f6;margin-top:12px}
+.contact a{
+  color:#c5ddff;text-decoration:none;
+  font-weight:bold;display:inline-block;padding:3px;
+}
+footer{
+  text-align:center;background:rgba(4,11,25,.88);
+  color:#d2dced;padding:23px 12px;
+  font-size:12px;border-top:1px solid rgba(255,255,255,.15);
+}
+footer p{margin:5px}
+
+@media(max-width:650px){
+  nav{justify-content:center}
+  .brand{width:100%;justify-content:center}
+  .navlinks{justify-content:center;gap:10px}
+  .hero{margin:18px 12px;padding:50px 15px}
+  section{margin:18px 12px;padding:27px 15px}
+  .contact{margin:18px 12px}
+  .heading{font-size:23px}
+  .brand-text{font-size:14px}
+  .logo-symbol{width:58px;height:58px}
+}
 </style>
 </head>
 
@@ -44,162 +244,621 @@ footer{text-align:center;background:#0a1429;color:#cbd1df;padding:20px;font-size
 
 <header>
 <nav>
-<div class="logo">ARDAAS <span>IMMIGRATION</span></div>
-<div>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#jobs">Jobs</a>
-<a href="#apply">Apply</a>
+<div class="brand">
+
+<!-- Original Namaste + Globe + Eye logo -->
+<svg class="logo-symbol" viewBox="0 0 120 120"
+xmlns="http://www.w3.org/2000/svg" role="img"
+aria-label="Namaste hands with globe and eye">
+
+<defs>
+<linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#fff0bd"/>
+<stop offset="50%" stop-color="#c9a75e"/>
+<stop offset="100%" stop-color="#fff4ce"/>
+</linearGradient>
+<linearGradient id="blue" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0%" stop-color="#d9f0ff"/>
+<stop offset="100%" stop-color="#71a9e8"/>
+</linearGradient>
+</defs>
+
+<circle cx="60" cy="60" r="55" fill="none"
+stroke="url(#gold)" stroke-width="1.8"/>
+
+<!-- Globe -->
+<circle cx="60" cy="48" r="25"
+fill="rgba(100,165,230,.12)"
+stroke="url(#blue)" stroke-width="2"/>
+<ellipse cx="60" cy="48" rx="11" ry="25"
+fill="none" stroke="url(#blue)" stroke-width="1.3"/>
+<path d="M36 48 H84 M40 36 Q60 43 80 36 M40 60 Q60 53 80 60"
+fill="none" stroke="url(#blue)" stroke-width="1.3"/>
+
+<!-- Eye -->
+<path d="M43 48 Q60 32 77 48 Q60 64 43 48Z"
+fill="none" stroke="url(#gold)" stroke-width="2.3"/>
+<circle cx="60" cy="48" r="7" fill="none"
+stroke="url(#gold)" stroke-width="2"/>
+<circle cx="60" cy="48" r="3" fill="#fff0bd"/>
+
+<!-- Namaste hands -->
+<path d="M32 68 L38 57 Q41 53 44 58 L49 68 L53 73 L53 88
+Q43 85 37 80 L27 75 Q24 72 27 69 Q29 67 32 68Z"
+fill="none" stroke="url(#gold)" stroke-width="2.5"
+stroke-linejoin="round"/>
+<path d="M88 68 L82 57 Q79 53 76 58 L71 68 L67 73 L67 88
+Q77 85 83 80 L93 75 Q96 72 93 69 Q91 67 88 68Z"
+fill="none" stroke="url(#gold)" stroke-width="2.5"
+stroke-linejoin="round"/>
+<path d="M49 68 L60 78 L71 68 M53 73 L60 81 L67 73
+M53 88 Q60 94 67 88"
+fill="none" stroke="url(#gold)" stroke-width="2.3"
+stroke-linecap="round"/>
+</svg>
+
+<div class="brand-text">
+ARDAAS IMMIGRATION<br>SERVICE
+<span>EST. 2025</span>
 </div>
+</div>
+
+<div class="navlinks">
+<a href="#home" data-i18n="navHome">Home</a>
+<a href="#services" data-i18n="navServices">Services</a>
+<a href="#jobs" data-i18n="navJobs">Jobs</a>
+<a href="#apply" data-i18n="navApply">Apply</a>
+<a href="#contact" data-i18n="navContact">Contact</a>
+</div>
+
 <select id="language" aria-label="Choose language">
-<option>English</option>
-<option>हिंदी</option>
-<option>ਪੰਜਾਬੀ</option>
+<option value="en">English</option>
+<option value="hi">हिंदी</option>
+<option value="pa">ਪੰਜਾਬੀ</option>
+<option value="fr">Français</option>
+<option value="de">Deutsch</option>
+<option value="ru">Русский</option>
 </select>
 </nav>
 </header>
 
 <div class="hero" id="home">
-<h1>Build Your Future Beyond Borders</h1>
-<p>Professional Immigration & Recruitment Consultancy</p>
-<p>Work Visa | Study Visa | Tourist Visa</p>
-<a href="#services" class="btn">Explore Services</a>
-<a href="#apply" class="btn">Apply Now</a>
+<p class="est">EST. 2025</p>
+<h1 data-i18n="heroTitle">Build Your Future Beyond Borders</h1>
+<p data-i18n="heroSub">Professional Immigration & Recruitment Consultancy</p>
+<p data-i18n="heroServices">Work Visa | Study Visa | Tourist Visa | Schengen Visa</p>
+<a href="#services" class="btn" data-i18n="explore">Explore Services</a>
+<a href="#apply" class="btn" data-i18n="applyNow">Apply Now</a>
 </div>
 
 <section id="services">
-<h2 class="heading">Our Visa Services</h2>
+<h2 class="heading" data-i18n="servicesTitle">Our Visa Services</h2>
 <div class="cards">
-<div class="card"><div class="icon">💼</div><h3>Work Visa</h3><p>Explore employment and work permit opportunities.</p></div>
-<div class="card"><div class="icon">🎓</div><h3>Study Visa</h3><p>Explore international education opportunities.</p></div>
-<div class="card"><div class="icon">✈️</div><h3>Tourist Visa</h3><p>Enquire about international travel visas.</p></div>
+<div class="card">
+<div class="icon">💼</div>
+<h3 data-i18n="workVisa">Work Visa</h3>
+<p data-i18n="workDesc">Explore employment and work permit opportunities.</p>
+</div>
+<div class="card">
+<div class="icon">🎓</div>
+<h3 data-i18n="studyVisa">Study Visa</h3>
+<p data-i18n="studyDesc">Explore international education opportunities.</p>
+</div>
+<div class="card">
+<div class="icon">✈️</div>
+<h3 data-i18n="touristVisa">Tourist Visa</h3>
+<p data-i18n="touristDesc">Enquire about international travel visas.</p>
+</div>
+<div class="card">
+<div class="icon">🌍</div>
+<h3 data-i18n="schengenVisa">Schengen Visa</h3>
+<p data-i18n="schengenDesc">Enquire about travel opportunities across Schengen destinations.</p>
+</div>
 </div>
 </section>
 
-<section>
-<h2 class="heading">Choose Your Destination</h2>
+<section id="destinations">
+<h2 class="heading" data-i18n="destTitle">Explore Our Destinations</h2>
 <div class="cards">
-<div class="card"><div class="icon">🇦🇪</div><h3>UAE</h3><p>Dubai, Abu Dhabi and other Emirates.</p></div>
-<div class="card"><div class="icon">🌍</div><h3>Europe</h3><p>Explore available European opportunities.</p></div>
-<div class="card"><div class="icon">🌎</div><h3>Western Countries</h3><p>UK, Canada, Australia, USA and New Zealand.</p></div>
+
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=85" alt="Dubai skyline">
+<h3 data-i18n="dubai">UAE – Dubai</h3>
+<p data-i18n="dubaiDesc">Explore opportunities in the UAE.</p>
+</div>
+
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=800&q=85" alt="London city">
+<h3 data-i18n="london">London – UK</h3>
+<p data-i18n="ukDesc">Explore opportunities in the United Kingdom.</p>
+</div>
+
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1517935706615-2717063c2225?auto=format&fit=crop&w=800&q=85" alt="Canada city">
+<h3 data-i18n="canada">Canada</h3>
+<p data-i18n="canadaDesc">Explore Canadian opportunities.</p>
+</div>
+
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=800&q=85" alt="Moscow">
+<h3 data-i18n="russia">Russia – Moscow</h3>
+<p data-i18n="russiaDesc">Explore opportunities in Russia.</p>
+</div>
+
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1506973035872-a4ec16b8e8d9?auto=format&fit=crop&w=800&q=85" alt="Sydney">
+<h3 data-i18n="australia">Australia – Sydney</h3>
+<p data-i18n="australiaDesc">Explore Australian opportunities.</p>
+</div>
+
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=800&q=85" alt="Greece">
+<h3 data-i18n="greece">Greece – Athens</h3>
+<p data-i18n="greeceDesc">Explore opportunities in Greece.</p>
+</div>
+
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1525874684015-58379d421a52?auto=format&fit=crop&w=800&q=85" alt="Rome">
+<h3 data-i18n="italy">Italy – Rome</h3>
+<p data-i18n="italyDesc">Explore opportunities in Italy.</p>
+</div>
+
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1555990793-da11153b2473?auto=format&fit=crop&w=800&q=85" alt="Slovenia">
+<h3 data-i18n="slovenia">Slovenia – Ljubljana</h3>
+<p data-i18n="sloveniaDesc">Explore opportunities in Slovenia.</p>
+</div>
+
+<div class="card destination-card">
+<img src="https://images.unsplash.com/photo-1507699622108-4be3abd695ad?auto=format&fit=crop&w=800&q=85" alt="New Zealand">
+<h3 data-i18n="nz">New Zealand – Auckland</h3>
+<p data-i18n="nzDesc">Explore opportunities in New Zealand.</p>
+</div>
+
 </div>
 </section>
 
 <section id="jobs">
-<h2 class="heading">Job Opportunities</h2>
+<h2 class="heading" data-i18n="jobsTitle">Job Opportunities</h2>
 <div class="card">
 <div class="icon">👨‍💼</div>
-<h3>International Recruitment</h3>
-<p>Enquire about current job vacancies, eligibility, salary and requirements.</p>
-<a href="#apply" class="btn">Submit Your CV</a>
+<h3 data-i18n="recruitment">International Recruitment</h3>
+<p data-i18n="jobsDesc">Enquire about current job vacancies, eligibility, salary and requirements.</p>
+<a href="#apply" class="btn" data-i18n="submitEnquiry">Submit Your Enquiry</a>
 </div>
 </section>
 
 <section id="apply">
-<h2 class="heading">Candidate Application</h2>
+<h2 class="heading" data-i18n="applicationTitle">Candidate Application</h2>
+
 <div class="notice">
-<strong>IMPORTANT: SERVICE CHARGES APPLICABLE</strong><br>
-We do not offer free consultancy services. Applicable charges and terms will be explained before you decide to proceed. No visa or job guarantee is offered.
+<strong data-i18n="chargesTitle">IMPORTANT: SERVICE CHARGES APPLICABLE</strong><br>
+<span data-i18n="chargesText">We do not offer free consultancy services. Applicable charges and terms will be explained before you decide to proceed.</span>
 </div>
 
 <form id="applicationForm">
-<label>Full Name *</label>
-<input id="name" required placeholder="Enter your full name">
+<label data-i18n="fullName">Full Name *</label>
+<input id="name" required data-placeholder="namePlaceholder" placeholder="Enter your full name">
 
-<label>Phone Number *</label>
-<input id="phone" type="tel" required placeholder="Enter your phone number">
+<label data-i18n="phoneLabel">Phone Number *</label>
+<input id="phone" type="tel" required data-placeholder="phonePlaceholder" placeholder="Enter your phone number">
 
-<label>Email Address</label>
-<input id="email" type="email" placeholder="Enter your email">
+<label data-i18n="emailLabel">Email Address</label>
+<input id="email" type="email" data-placeholder="emailPlaceholder" placeholder="Enter your email">
 
-<label>Application Type *</label>
+<label data-i18n="applicationType">Application Type *</label>
 <select id="type" required>
-<option value="">Select service</option>
-<option>Work Visa</option>
-<option>Study Visa</option>
-<option>Tourist Visa</option>
-<option>Job Application</option>
+<option value="" data-i18n="selectService">Select service</option>
+<option value="Work Visa" data-i18n="workVisa">Work Visa</option>
+<option value="Study Visa" data-i18n="studyVisa">Study Visa</option>
+<option value="Tourist Visa" data-i18n="touristVisa">Tourist Visa</option>
+<option value="Schengen Visa" data-i18n="schengenVisa">Schengen Visa</option>
+<option value="Job Application" data-i18n="jobApplication">Job Application</option>
 </select>
 
-<label>Preferred Country *</label>
+<label data-i18n="preferredCountry">Preferred Country *</label>
 <select id="country" required>
-<option value="">Select country</option>
-<option>UAE</option>
-<option>Europe</option>
-<option>UK</option>
-<option>Canada</option>
-<option>Australia</option>
-<option>USA</option>
-<option>New Zealand</option>
-<option>Other</option>
+<option value="" data-i18n="selectCountry">Select country</option>
+<option value="UAE">UAE</option>
+<option value="Europe">Europe</option>
+<option value="UK">UK</option>
+<option value="Canada">Canada</option>
+<option value="Australia">Australia</option>
+<option value="Russia">Russia</option>
+<option value="Greece">Greece</option>
+<option value="Italy">Italy</option>
+<option value="Slovenia">Slovenia</option>
+<option value="New Zealand">New Zealand</option>
+<option value="Other" data-i18n="other">Other</option>
 </select>
 
-<label>Education</label>
-<input id="education" placeholder="Your qualification">
+<label data-i18n="educationLabel">Education</label>
+<input id="education" data-placeholder="educationPlaceholder" placeholder="Your qualification">
 
-<label>Work Experience</label>
-<input id="experience" placeholder="Your experience">
+<label data-i18n="experienceLabel">Work Experience</label>
+<input id="experience" data-placeholder="experiencePlaceholder" placeholder="Your experience">
 
-<label>Upload CV / Resume</label>
-<input id="cv" type="file" accept=".pdf,.doc,.docx">
-
-<label>Upload Passport (Optional)</label>
-<input id="passport" type="file" accept=".pdf,.jpg,.jpeg,.png">
-
-<label>Are you ready to discuss applicable service charges?</label>
+<label data-i18n="chargesQuestion">Are you ready to discuss applicable service charges?</label>
 <select id="budget" required>
-<option value="">Select answer</option>
-<option>Yes, I am ready</option>
-<option>I want to know the charges first</option>
+<option value="" data-i18n="selectAnswer">Select answer</option>
+<option value="Yes, I am ready" data-i18n="readyYes">Yes, I am ready</option>
+<option value="I want to know the charges first" data-i18n="knowCharges">I want to know the charges first</option>
 </select>
 
 <div class="check">
 <input type="checkbox" id="terms" required>
-<span>I have read and understood that service charges may apply. I understand that visa approval and employment are not guaranteed.</span>
+<span data-i18n="termsText">I have read and understood that service charges may apply. I understand that visa approval and employment are not guaranteed.</span>
 </div>
 
-<button class="submit" type="submit">Continue on WhatsApp</button>
-<p class="small">This is an initial enquiry form. Your CV and passport are not automatically uploaded or stored by this demo. You can attach your CV manually in WhatsApp.</p>
+<button class="submit" type="submit" data-i18n="continueWhatsapp">Continue on WhatsApp</button>
+
+<p class="small" data-i18n="privacyNote">This is an initial enquiry form. Your CV and passport are not automatically uploaded or stored by this website. You can share your CV manually through WhatsApp after contacting us. Do not enter passport or sensitive personal details in this form.</p>
 </form>
 </section>
 
 <div class="contact" id="contact">
-<h2>Contact ARDAAS IMMIGRATION SERVICE</h2>
-<p>UAE WhatsApp</p>
+<h2 data-i18n="contactTitle">Contact ARDAAS IMMIGRATION SERVICE</h2>
+
+<p data-i18n="whatsappLabel">Enquiry WhatsApp</p>
 <a href="https://wa.me/971556032734">+971 55 603 2734</a>
-<p>India Contact</p>
+
+<p data-i18n="uaeCall">UAE Call</p>
+<a href="tel:+971555869608">+971 55 586 9608</a>
+
+<p data-i18n="indiaCall">India Call</p>
 <a href="tel:+919877815474">+91 98778 15474</a>
 </div>
 
 <footer>
-<p>ARDAAS IMMIGRATION SERVICE</p>
-<p>Professional Immigration & Recruitment Consultancy</p>
-<p>© 2026 ARDAAS. All Rights Reserved.</p>
+<p><strong>ARDAAS IMMIGRATION SERVICE</strong></p>
+<p>EST. 2025</p>
+<p data-i18n="footerDesc">Professional Immigration & Recruitment Consultancy</p>
+<p>© 2026 ARDAAS. <span data-i18n="rights">All Rights Reserved.</span></p>
 </footer>
 
 <script>
+const translations = {
+en:{
+navHome:"Home",navServices:"Services",navJobs:"Jobs",navApply:"Apply",navContact:"Contact",
+heroTitle:"Build Your Future Beyond Borders",
+heroSub:"Professional Immigration & Recruitment Consultancy",
+heroServices:"Work Visa | Study Visa | Tourist Visa | Schengen Visa",
+explore:"Explore Services",applyNow:"Apply Now",
+servicesTitle:"Our Visa Services",workVisa:"Work Visa",
+workDesc:"Explore employment and work permit opportunities.",
+studyVisa:"Study Visa",studyDesc:"Explore international education opportunities.",
+touristVisa:"Tourist Visa",touristDesc:"Enquire about international travel visas.",
+schengenVisa:"Schengen Visa",schengenDesc:"Enquire about travel opportunities across Schengen destinations.",
+destTitle:"Explore Our Destinations",dubai:"UAE – Dubai",dubaiDesc:"Explore opportunities in the UAE.",
+london:"London – UK",ukDesc:"Explore opportunities in the United Kingdom.",
+canada:"Canada",canadaDesc:"Explore Canadian opportunities.",
+russia:"Russia – Moscow",russiaDesc:"Explore opportunities in Russia.",
+australia:"Australia – Sydney",australiaDesc:"Explore Australian opportunities.",
+greece:"Greece – Athens",greeceDesc:"Explore opportunities in Greece.",
+italy:"Italy – Rome",italyDesc:"Explore opportunities in Italy.",
+slovenia:"Slovenia – Ljubljana",sloveniaDesc:"Explore opportunities in Slovenia.",
+nz:"New Zealand – Auckland",nzDesc:"Explore opportunities in New Zealand.",
+jobsTitle:"Job Opportunities",recruitment:"International Recruitment",
+jobsDesc:"Enquire about current job vacancies, eligibility, salary and requirements.",
+submitEnquiry:"Submit Your Enquiry",applicationTitle:"Candidate Application",
+chargesTitle:"IMPORTANT: SERVICE CHARGES APPLICABLE",
+chargesText:"We do not offer free consultancy services. Applicable charges and terms will be explained before you decide to proceed.",
+fullName:"Full Name *",namePlaceholder:"Enter your full name",
+phoneLabel:"Phone Number *",phonePlaceholder:"Enter your phone number",
+emailLabel:"Email Address",emailPlaceholder:"Enter your email",
+applicationType:"Application Type *",selectService:"Select service",
+jobApplication:"Job Application",preferredCountry:"Preferred Country *",
+selectCountry:"Select country",other:"Other",educationLabel:"Education",
+educationPlaceholder:"Your qualification",experienceLabel:"Work Experience",
+experiencePlaceholder:"Your experience",
+chargesQuestion:"Are you ready to discuss applicable service charges?",
+selectAnswer:"Select answer",readyYes:"Yes, I am ready",
+knowCharges:"I want to know the charges first",
+termsText:"I have read and understood that service charges may apply. I understand that visa approval and employment are not guaranteed.",
+continueWhatsapp:"Continue on WhatsApp",
+privacyNote:"This is an initial enquiry form. Your CV and passport are not automatically uploaded or stored by this website. You can share your CV manually through WhatsApp after contacting us. Do not enter passport or sensitive personal details in this form.",
+contactTitle:"Contact ARDAAS IMMIGRATION SERVICE",
+whatsappLabel:"Enquiry WhatsApp",uaeCall:"UAE Call",indiaCall:"India Call",
+footerDesc:"Professional Immigration & Recruitment Consultancy",
+rights:"All Rights Reserved."
+},
+
+hi:{
+navHome:"होम",navServices:"सेवाएँ",navJobs:"नौकरियाँ",navApply:"आवेदन करें",navContact:"संपर्क",
+heroTitle:"सीमाओं से आगे अपना भविष्य बनाएँ",
+heroSub:"प्रोफेशनल इमिग्रेशन और रिक्रूटमेंट कंसल्टेंसी",
+heroServices:"वर्क वीज़ा | स्टडी वीज़ा | टूरिस्ट वीज़ा | शेंगेन वीज़ा",
+explore:"सेवाएँ देखें",applyNow:"अभी आवेदन करें",
+servicesTitle:"हमारी वीज़ा सेवाएँ",workVisa:"वर्क वीज़ा",
+workDesc:"रोज़गार और वर्क परमिट के अवसरों के बारे में जानें।",
+studyVisa:"स्टडी वीज़ा",studyDesc:"विदेश में शिक्षा के अवसरों के बारे में जानें।",
+touristVisa:"टूरिस्ट वीज़ा",touristDesc:"अंतरराष्ट्रीय यात्रा वीज़ा के लिए पूछताछ करें।",
+schengenVisa:"शेंगेन वीज़ा",schengenDesc:"शेंगेन देशों में यात्रा के अवसरों के बारे में पूछताछ करें।",
+destTitle:"अपना पसंदीदा देश चुनें",dubai:"यूएई – दुबई",dubaiDesc:"यूएई में अवसरों के बारे में जानें।",
+london:"लंदन – यूके",ukDesc:"यूनाइटेड किंगडम में अवसरों के बारे में जानें।",
+canada:"कनाडा",canadaDesc:"कनाडा में उपलब्ध अवसरों के बारे में जानें।",
+russia:"रूस – मॉस्को",russiaDesc:"रूस में अवसरों के बारे में जानें।",
+australia:"ऑस्ट्रेलिया – सिडनी",australiaDesc:"ऑस्ट्रेलिया में अवसरों के बारे में जानें।",
+greece:"ग्रीस – एथेंस",greeceDesc:"ग्रीस में अवसरों के बारे में जानें।",
+italy:"इटली – रोम",italyDesc:"इटली में अवसरों के बारे में जानें।",
+slovenia:"स्लोवेनिया – ल्युब्ल्याना",sloveniaDesc:"स्लोवेनिया में अवसरों के बारे में जानें।",
+nz:"न्यूज़ीलैंड – ऑकलैंड",nzDesc:"न्यूज़ीलैंड में अवसरों के बारे में जानें।",
+jobsTitle:"नौकरी के अवसर",recruitment:"अंतरराष्ट्रीय भर्ती",
+jobsDesc:"मौजूदा नौकरियों, पात्रता, वेतन और आवश्यकताओं के बारे में पूछताछ करें।",
+submitEnquiry:"अपनी पूछताछ भेजें",applicationTitle:"उम्मीदवार आवेदन",
+chargesTitle:"महत्वपूर्ण: सर्विस चार्ज लागू हैं",
+chargesText:"हम मुफ्त कंसल्टेंसी सेवाएँ प्रदान नहीं करते हैं। आगे बढ़ने का निर्णय लेने से पहले लागू शुल्क और शर्तें आपको समझाई जाएँगी।",
+fullName:"पूरा नाम *",namePlaceholder:"अपना पूरा नाम लिखें",
+phoneLabel:"फोन नंबर *",phonePlaceholder:"अपना फोन नंबर लिखें",
+emailLabel:"ईमेल पता",emailPlaceholder:"अपना ईमेल लिखें",
+applicationType:"आवेदन का प्रकार *",selectService:"सेवा चुनें",
+jobApplication:"नौकरी के लिए आवेदन",preferredCountry:"पसंदीदा देश *",
+selectCountry:"देश चुनें",other:"अन्य",educationLabel:"शिक्षा",
+educationPlaceholder:"अपनी योग्यता लिखें",experienceLabel:"कार्य अनुभव",
+experiencePlaceholder:"अपना अनुभव लिखें",
+chargesQuestion:"क्या आप लागू सर्विस चार्ज पर चर्चा करने के लिए तैयार हैं?",
+selectAnswer:"उत्तर चुनें",readyYes:"हाँ, मैं तैयार हूँ",
+knowCharges:"मैं पहले शुल्क जानना चाहता/चाहती हूँ",
+termsText:"मैंने पढ़ लिया है कि सर्विस चार्ज लागू हो सकते हैं। मैं समझता/समझती हूँ कि वीज़ा मंज़ूरी और नौकरी की गारंटी नहीं है।",
+continueWhatsapp:"WhatsApp पर आगे बढ़ें",
+privacyNote:"यह शुरुआती पूछताछ फॉर्म है। आपकी CV और पासपोर्ट इस वेबसाइट पर अपने आप अपलोड या सेव नहीं होते। संपर्क करने के बाद आप अपनी CV WhatsApp पर भेज सकते हैं। इस फॉर्म में पासपोर्ट या संवेदनशील निजी जानकारी न भरें।",
+contactTitle:"ARDAAS IMMIGRATION SERVICE से संपर्क करें",
+whatsappLabel:"पूछताछ WhatsApp",uaeCall:"यूएई कॉल",indiaCall:"भारत कॉल",
+footerDesc:"प्रोफेशनल इमिग्रेशन और रिक्रूटमेंट कंसल्टेंसी",
+rights:"सर्वाधिकार सुरक्षित।"
+},
+
+pa:{
+navHome:"ਮੁੱਖ ਪੰਨਾ",navServices:"ਸੇਵਾਵਾਂ",navJobs:"ਨੌਕਰੀਆਂ",navApply:"ਅਰਜ਼ੀ ਦਿਓ",navContact:"ਸੰਪਰਕ",
+heroTitle:"ਸਰਹੱਦਾਂ ਤੋਂ ਪਰੇ ਆਪਣਾ ਭਵਿੱਖ ਬਣਾਓ",
+heroSub:"ਪ੍ਰੋਫੈਸ਼ਨਲ ਇਮੀਗ੍ਰੇਸ਼ਨ ਅਤੇ ਭਰਤੀ ਕਨਸਲਟੈਂਸੀ",
+heroServices:"ਵਰਕ ਵੀਜ਼ਾ | ਸਟੱਡੀ ਵੀਜ਼ਾ | ਟੂਰਿਸਟ ਵੀਜ਼ਾ | ਸ਼ੈਂਗਨ ਵੀਜ਼ਾ",
+explore:"ਸੇਵਾਵਾਂ ਵੇਖੋ",applyNow:"ਹੁਣੇ ਅਰਜ਼ੀ ਦਿਓ",
+servicesTitle:"ਸਾਡੀਆਂ ਵੀਜ਼ਾ ਸੇਵਾਵਾਂ",workVisa:"ਵਰਕ ਵੀਜ਼ਾ",
+workDesc:"ਰੋਜ਼ਗਾਰ ਅਤੇ ਵਰਕ ਪਰਮਿਟ ਦੇ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+studyVisa:"ਸਟੱਡੀ ਵੀਜ਼ਾ",studyDesc:"ਵਿਦੇਸ਼ੀ ਸਿੱਖਿਆ ਦੇ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+touristVisa:"ਟੂਰਿਸਟ ਵੀਜ਼ਾ",touristDesc:"ਅੰਤਰਰਾਸ਼ਟਰੀ ਯਾਤਰਾ ਵੀਜ਼ਾ ਬਾਰੇ ਪੁੱਛਗਿੱਛ ਕਰੋ।",
+schengenVisa:"ਸ਼ੈਂਗਨ ਵੀਜ਼ਾ",schengenDesc:"ਸ਼ੈਂਗਨ ਦੇਸ਼ਾਂ ਵਿੱਚ ਯਾਤਰਾ ਦੇ ਮੌਕਿਆਂ ਬਾਰੇ ਪੁੱਛੋ।",
+destTitle:"ਆਪਣੀ ਮੰਜ਼ਿਲ ਚੁਣੋ",dubai:"ਯੂਏਈ – ਦੁਬਈ",dubaiDesc:"ਯੂਏਈ ਵਿੱਚ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+london:"ਲੰਡਨ – ਯੂਕੇ",ukDesc:"ਯੂਨਾਈਟਿਡ ਕਿੰਗਡਮ ਵਿੱਚ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+canada:"ਕੈਨੇਡਾ",canadaDesc:"ਕੈਨੇਡਾ ਵਿੱਚ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+russia:"ਰੂਸ – ਮਾਸਕੋ",russiaDesc:"ਰੂਸ ਵਿੱਚ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+australia:"ਆਸਟ੍ਰੇਲੀਆ – ਸਿਡਨੀ",australiaDesc:"ਆਸਟ੍ਰੇਲੀਆ ਵਿੱਚ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+greece:"ਗ੍ਰੀਸ – ਐਥਨਜ਼",greeceDesc:"ਗ੍ਰੀਸ ਵਿੱਚ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+italy:"ਇਟਲੀ – ਰੋਮ",italyDesc:"ਇਟਲੀ ਵਿੱਚ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+slovenia:"ਸਲੋਵੇਨੀਆ – ਲਿਊਬਲਿਆਨਾ",sloveniaDesc:"ਸਲੋਵੇਨੀਆ ਵਿੱਚ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+nz:"ਨਿਊਜ਼ੀਲੈਂਡ – ਆਕਲੈਂਡ",nzDesc:"ਨਿਊਜ਼ੀਲੈਂਡ ਵਿੱਚ ਮੌਕਿਆਂ ਬਾਰੇ ਜਾਣੋ।",
+jobsTitle:"ਨੌਕਰੀ ਦੇ ਮੌਕੇ",recruitment:"ਅੰਤਰਰਾਸ਼ਟਰੀ ਭਰਤੀ",
+jobsDesc:"ਮੌਜੂਦਾ ਨੌਕਰੀਆਂ, ਯੋਗਤਾ, ਤਨਖਾਹ ਅਤੇ ਲੋੜਾਂ ਬਾਰੇ ਪੁੱਛੋ।",
+submitEnquiry:"ਆਪਣੀ ਪੁੱਛਗਿੱਛ ਭੇਜੋ",applicationTitle:"ਉਮੀਦਵਾਰ ਦੀ ਅਰਜ਼ੀ",
+chargesTitle:"ਮਹੱਤਵਪੂਰਨ: ਸਰਵਿਸ ਚਾਰਜ ਲਾਗੂ ਹਨ",
+chargesText:"ਅਸੀਂ ਮੁਫ਼ਤ ਕਨਸਲਟੈਂਸੀ ਸੇਵਾਵਾਂ ਨਹੀਂ ਦਿੰਦੇ। ਅੱਗੇ ਵਧਣ ਦਾ ਫੈਸਲਾ ਕਰਨ ਤੋਂ ਪਹਿਲਾਂ ਲਾਗੂ ਫੀਸ ਅਤੇ ਸ਼ਰਤਾਂ ਸਮਝਾਈਆਂ ਜਾਣਗੀਆਂ।",
+fullName:"ਪੂਰਾ ਨਾਮ *",namePlaceholder:"ਆਪਣਾ ਪੂਰਾ ਨਾਮ ਲਿਖੋ",
+phoneLabel:"ਫ਼ੋਨ ਨੰਬਰ *",phonePlaceholder:"ਆਪਣਾ ਫ਼ੋਨ ਨੰਬਰ ਲਿਖੋ",
+emailLabel:"ਈਮੇਲ ਪਤਾ",emailPlaceholder:"ਆਪਣਾ ਈਮੇਲ ਲਿਖੋ",
+applicationType:"ਅਰਜ਼ੀ ਦੀ ਕਿਸਮ *",selectService:"ਸੇਵਾ ਚੁਣੋ",
+jobApplication:"ਨੌਕਰੀ ਲਈ ਅਰਜ਼ੀ",preferredCountry:"ਪਸੰਦੀਦਾ ਦੇਸ਼ *",
+selectCountry:"ਦੇਸ਼ ਚੁਣੋ",other:"ਹੋਰ",educationLabel:"ਸਿੱਖਿਆ",
+educationPlaceholder:"ਆਪਣੀ ਯੋਗਤਾ ਲਿਖੋ",experienceLabel:"ਕੰਮ ਦਾ ਤਜਰਬਾ",
+experiencePlaceholder:"ਆਪਣਾ ਤਜਰਬਾ ਲਿਖੋ",
+chargesQuestion:"ਕੀ ਤੁਸੀਂ ਲਾਗੂ ਸਰਵਿਸ ਚਾਰਜ ਬਾਰੇ ਗੱਲ ਕਰਨ ਲਈ ਤਿਆਰ ਹੋ?",
+selectAnswer:"ਜਵਾਬ ਚੁਣੋ",readyYes:"ਹਾਂ, ਮੈਂ ਤਿਆਰ ਹਾਂ",
+knowCharges:"ਮੈਂ ਪਹਿਲਾਂ ਚਾਰਜ ਜਾਣਨਾ ਚਾਹੁੰਦਾ/ਚਾਹੁੰਦੀ ਹਾਂ",
+termsText:"ਮੈਂ ਪੜ੍ਹ ਲਿਆ ਹੈ ਕਿ ਸਰਵਿਸ ਚਾਰਜ ਲਾਗੂ ਹੋ ਸਕਦੇ ਹਨ। ਮੈਂ ਸਮਝਦਾ/ਸਮਝਦੀ ਹਾਂ ਕਿ ਵੀਜ਼ਾ ਮਨਜ਼ੂਰੀ ਅਤੇ ਨੌਕਰੀ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।",
+continueWhatsapp:"WhatsApp ਰਾਹੀਂ ਅੱਗੇ ਵਧੋ",
+privacyNote:"ਇਹ ਸ਼ੁਰੂਆਤੀ ਪੁੱਛਗਿੱਛ ਫਾਰਮ ਹੈ। ਤੁਹਾਡੀ CV ਅਤੇ ਪਾਸਪੋਰਟ ਇਸ ਵੈੱਬਸਾਈਟ 'ਤੇ ਆਪਣੇ ਆਪ ਅੱਪਲੋਡ ਜਾਂ ਸੇਵ ਨਹੀਂ ਹੁੰਦੇ। ਸੰਪਰਕ ਕਰਨ ਤੋਂ ਬਾਅਦ ਤੁਸੀਂ ਆਪਣੀ CV WhatsApp ਰਾਹੀਂ ਭੇਜ ਸਕਦੇ ਹੋ। ਇਸ ਫਾਰਮ ਵਿੱਚ ਪਾਸਪੋਰਟ ਜਾਂ ਸੰਵੇਦਨਸ਼ੀਲ ਨਿੱਜੀ ਜਾਣਕਾਰੀ ਨਾ ਭਰੋ।",
+contactTitle:"ARDAAS IMMIGRATION SERVICE ਨਾਲ ਸੰਪਰਕ ਕਰੋ",
+whatsappLabel:"ਪੁੱਛਗਿੱਛ WhatsApp",uaeCall:"ਯੂਏਈ ਕਾਲ",indiaCall:"ਭਾਰਤ ਕਾਲ",
+footerDesc:"ਪ੍ਰੋਫੈਸ਼ਨਲ ਇਮੀਗ੍ਰੇਸ਼ਨ ਅਤੇ ਭਰਤੀ ਕਨਸਲਟੈਂਸੀ",
+rights:"ਸਾਰੇ ਹੱਕ ਰਾਖਵੇਂ ਹਨ।"
+},
+
+fr:{
+navHome:"Accueil",navServices:"Services",navJobs:"Emplois",navApply:"Postuler",navContact:"Contact",
+heroTitle:"Construisez votre avenir au-delà des frontières",
+heroSub:"Conseil professionnel en immigration et recrutement",
+heroServices:"Visa de travail | Visa étudiant | Visa touristique | Visa Schengen",
+explore:"Découvrir les services",applyNow:"Postuler maintenant",
+servicesTitle:"Nos services de visa",workVisa:"Visa de travail",
+workDesc:"Découvrez les possibilités d'emploi et de permis de travail.",
+studyVisa:"Visa étudiant",studyDesc:"Découvrez les possibilités d'études à l'étranger.",
+touristVisa:"Visa touristique",touristDesc:"Renseignez-vous sur les visas de voyage internationaux.",
+schengenVisa:"Visa Schengen",schengenDesc:"Renseignez-vous sur les voyages dans l'espace Schengen.",
+destTitle:"Découvrez nos destinations",dubai:"EAU – Dubaï",dubaiDesc:"Découvrez les possibilités aux Émirats arabes unis.",
+london:"Londres – Royaume-Uni",ukDesc:"Découvrez les possibilités au Royaume-Uni.",
+canada:"Canada",canadaDesc:"Découvrez les possibilités au Canada.",
+russia:"Russie – Moscou",russiaDesc:"Découvrez les possibilités en Russie.",
+australia:"Australie – Sydney",australiaDesc:"Découvrez les possibilités en Australie.",
+greece:"Grèce – Athènes",greeceDesc:"Découvrez les possibilités en Grèce.",
+italy:"Italie – Rome",italyDesc:"Découvrez les possibilités en Italie.",
+slovenia:"Slovénie – Ljubljana",sloveniaDesc:"Découvrez les possibilités en Slovénie.",
+nz:"Nouvelle-Zélande – Auckland",nzDesc:"Découvrez les possibilités en Nouvelle-Zélande.",
+jobsTitle:"Offres d'emploi",recruitment:"Recrutement international",
+jobsDesc:"Renseignez-vous sur les postes, les critères, les salaires et les exigences.",
+submitEnquiry:"Envoyer votre demande",applicationTitle:"Candidature",
+chargesTitle:"IMPORTANT : DES FRAIS DE SERVICE S'APPLIQUENT",
+chargesText:"Nous ne proposons pas de services de conseil gratuits. Les frais et conditions applicables vous seront expliqués avant toute décision.",
+fullName:"Nom complet *",namePlaceholder:"Saisissez votre nom complet",
+phoneLabel:"Numéro de téléphone *",phonePlaceholder:"Saisissez votre numéro",
+emailLabel:"Adresse e-mail",emailPlaceholder:"Saisissez votre e-mail",
+applicationType:"Type de demande *",selectService:"Choisir un service",
+jobApplication:"Candidature à un emploi",preferredCountry:"Pays préféré *",
+selectCountry:"Choisir un pays",other:"Autre",educationLabel:"Formation",
+educationPlaceholder:"Votre qualification",experienceLabel:"Expérience professionnelle",
+experiencePlaceholder:"Votre expérience",
+chargesQuestion:"Êtes-vous prêt à discuter des frais de service applicables ?",
+selectAnswer:"Choisir une réponse",readyYes:"Oui, je suis prêt(e)",
+knowCharges:"Je souhaite connaître les frais d'abord",
+termsText:"J'ai compris que des frais de service peuvent s'appliquer. L'approbation du visa et l'emploi ne sont pas garantis.",
+continueWhatsapp:"Continuer sur WhatsApp",
+privacyNote:"Ceci est un formulaire de première demande. Votre CV et votre passeport ne sont pas automatiquement téléversés ni enregistrés sur ce site. Vous pouvez envoyer votre CV manuellement par WhatsApp après nous avoir contactés. Ne saisissez pas de données sensibles dans ce formulaire.",
+contactTitle:"Contacter ARDAAS IMMIGRATION SERVICE",
+whatsappLabel:"WhatsApp – Demandes",uaeCall:"Appel aux Émirats",indiaCall:"Appel en Inde",
+footerDesc:"Conseil professionnel en immigration et recrutement",
+rights:"Tous droits réservés."
+},
+
+de:{
+navHome:"Startseite",navServices:"Dienstleistungen",navJobs:"Stellenangebote",navApply:"Bewerben",navContact:"Kontakt",
+heroTitle:"Gestalten Sie Ihre Zukunft über Grenzen hinweg",
+heroSub:"Professionelle Einwanderungs- und Personalberatung",
+heroServices:"Arbeitsvisum | Studentenvisum | Touristenvisum | Schengen-Visum",
+explore:"Dienstleistungen ansehen",applyNow:"Jetzt bewerben",
+servicesTitle:"Unsere Visa-Dienstleistungen",workVisa:"Arbeitsvisum",
+workDesc:"Entdecken Sie Beschäftigungs- und Arbeitserlaubnismöglichkeiten.",
+studyVisa:"Studentenvisum",studyDesc:"Entdecken Sie internationale Bildungsmöglichkeiten.",
+touristVisa:"Touristenvisum",touristDesc:"Fragen Sie nach internationalen Reisevisa.",
+schengenVisa:"Schengen-Visum",schengenDesc:"Fragen Sie nach Reisemöglichkeiten im Schengen-Raum.",
+destTitle:"Entdecken Sie unsere Reiseziele",dubai:"VAE – Dubai",dubaiDesc:"Entdecken Sie Möglichkeiten in den VAE.",
+london:"London – Großbritannien",ukDesc:"Entdecken Sie Möglichkeiten im Vereinigten Königreich.",
+canada:"Kanada",canadaDesc:"Entdecken Sie Möglichkeiten in Kanada.",
+russia:"Russland – Moskau",russiaDesc:"Entdecken Sie Möglichkeiten in Russland.",
+australia:"Australien – Sydney",australiaDesc:"Entdecken Sie Möglichkeiten in Australien.",
+greece:"Griechenland – Athen",greeceDesc:"Entdecken Sie Möglichkeiten in Griechenland.",
+italy:"Italien – Rom",italyDesc:"Entdecken Sie Möglichkeiten in Italien.",
+slovenia:"Slowenien – Ljubljana",sloveniaDesc:"Entdecken Sie Möglichkeiten in Slowenien.",
+nz:"Neuseeland – Auckland",nzDesc:"Entdecken Sie Möglichkeiten in Neuseeland.",
+jobsTitle:"Stellenangebote",recruitment:"Internationale Personalvermittlung",
+jobsDesc:"Fragen Sie nach aktuellen Stellen, Voraussetzungen, Gehältern und Anforderungen.",
+submitEnquiry:"Anfrage senden",applicationTitle:"Bewerbung",
+chargesTitle:"WICHTIG: SERVICEGEBÜHREN FALLEN AN",
+chargesText:"Wir bieten keine kostenlose Beratung an. Die geltenden Gebühren und Bedingungen werden erklärt, bevor Sie sich entscheiden.",
+fullName:"Vollständiger Name *",namePlaceholder:"Geben Sie Ihren vollständigen Namen ein",
+phoneLabel:"Telefonnummer *",phonePlaceholder:"Geben Sie Ihre Telefonnummer ein",
+emailLabel:"E-Mail-Adresse",emailPlaceholder:"Geben Sie Ihre E-Mail-Adresse ein",
+applicationType:"Art der Bewerbung *",selectService:"Dienstleistung auswählen",
+jobApplication:"Stellenbewerbung",preferredCountry:"Bevorzugtes Land *",
+selectCountry:"Land auswählen",other:"Andere",educationLabel:"Ausbildung",
+educationPlaceholder:"Ihre Qualifikation",experienceLabel:"Berufserfahrung",
+experiencePlaceholder:"Ihre Erfahrung",
+chargesQuestion:"Sind Sie bereit, über die geltenden Servicegebühren zu sprechen?",
+selectAnswer:"Antwort auswählen",readyYes:"Ja, ich bin bereit",
+knowCharges:"Ich möchte zuerst die Gebühren erfahren",
+termsText:"Ich habe verstanden, dass Servicegebühren anfallen können. Eine Visumgenehmigung oder Beschäftigung wird nicht garantiert.",
+continueWhatsapp:"Auf WhatsApp fortfahren",
+privacyNote:"Dies ist ein erstes Anfrageformular. Ihr Lebenslauf und Reisepass werden nicht automatisch auf dieser Website hochgeladen oder gespeichert. Sie können Ihren Lebenslauf nach der Kontaktaufnahme manuell über WhatsApp senden. Geben Sie hier keine sensiblen persönlichen Daten ein.",
+contactTitle:"ARDAAS IMMIGRATION SERVICE kontaktieren",
+whatsappLabel:"WhatsApp-Anfragen",uaeCall:"Anruf in den VAE",indiaCall:"Anruf in Indien",
+footerDesc:"Professionelle Einwanderungs- und Personalberatung",
+rights:"Alle Rechte vorbehalten."
+},
+
+ru:{
+navHome:"Главная",navServices:"Услуги",navJobs:"Вакансии",navApply:"Подать заявку",navContact:"Контакты",
+heroTitle:"Создайте своё будущее без границ",
+heroSub:"Профессиональные консультации по иммиграции и подбору персонала",
+heroServices:"Рабочая виза | Учебная виза | Туристическая виза | Шенгенская виза",
+explore:"Наши услуги",applyNow:"Подать заявку",
+servicesTitle:"Наши визовые услуги",workVisa:"Рабочая виза",
+workDesc:"Узнайте о возможностях трудоустройства и разрешениях на работу.",
+studyVisa:"Учебная виза",studyDesc:"Узнайте о возможностях международного образования.",
+touristVisa:"Туристическая виза",touristDesc:"Уточните информацию о международных туристических визах.",
+schengenVisa:"Шенгенская виза",schengenDesc:"Уточните возможности поездок по странам Шенгенской зоны.",
+destTitle:"Выберите направление",dubai:"ОАЭ – Дубай",dubaiDesc:"Узнайте о возможностях в ОАЭ.",
+london:"Лондон – Великобритания",ukDesc:"Узнайте о возможностях в Великобритании.",
+canada:"Канада",canadaDesc:"Узнайте о возможностях в Канаде.",
+russia:"Россия – Москва",russiaDesc:"Узнайте о возможностях в России.",
+australia:"Австралия – Сидней",australiaDesc:"Узнайте о возможностях в Австралии.",
+greece:"Греция – Афины",greeceDesc:"Узнайте о возможностях в Греции.",
+italy:"Италия – Рим",italyDesc:"Узнайте о возможностях в Италии.",
+slovenia:"Словения – Любляна",sloveniaDesc:"Узнайте о возможностях в Словении.",
+nz:"Новая Зеландия – Окленд",nzDesc:"Узнайте о возможностях в Новой Зеландии.",
+jobsTitle:"Вакансии",recruitment:"Международный подбор персонала",
+jobsDesc:"Уточните информацию о вакансиях, требованиях, зарплате и квалификации.",
+submitEnquiry:"Отправить запрос",applicationTitle:"Заявка кандидата",
+chargesTitle:"ВАЖНО: ПРИМЕНЯЮТСЯ СЕРВИСНЫЕ СБОРЫ",
+chargesText:"Мы не предоставляем бесплатные консультационные услуги. Применимые сборы и условия будут объяснены до принятия вами решения.",
+fullName:"Полное имя *",namePlaceholder:"Введите полное имя",
+phoneLabel:"Номер телефона *",phonePlaceholder:"Введите номер телефона",
+emailLabel:"Электронная почта",emailPlaceholder:"Введите адрес электронной почты",
+applicationType:"Тип заявки *",selectService:"Выберите услугу",
+jobApplication:"Заявка на работу",preferredCountry:"Предпочитаемая страна *",
+selectCountry:"Выберите страну",other:"Другое",educationLabel:"Образование",
+educationPlaceholder:"Ваша квалификация",experienceLabel:"Опыт работы",
+experiencePlaceholder:"Ваш опыт",
+chargesQuestion:"Готовы ли вы обсудить применимые сервисные сборы?",
+selectAnswer:"Выберите ответ",readyYes:"Да, я готов(а)",
+knowCharges:"Сначала хочу узнать размер сборов",
+termsText:"Я ознакомился(ась) с тем, что могут применяться сервисные сборы. Одобрение визы и трудоустройство не гарантируются.",
+continueWhatsapp:"Продолжить в WhatsApp",
+privacyNote:"Это форма первичного запроса. Ваше резюме и паспорт не загружаются и не сохраняются автоматически на этом сайте. После связи с нами вы можете отправить резюме вручную через WhatsApp. Не вводите здесь паспортные или другие конфиденциальные данные.",
+contactTitle:"Связаться с ARDAAS IMMIGRATION SERVICE",
+whatsappLabel:"Запросы WhatsApp",uaeCall:"Звонок в ОАЭ",indiaCall:"Звонок в Индию",
+footerDesc:"Профессиональные консультации по иммиграции и подбору персонала",
+rights:"Все права защищены."
+}
+};
+
+function translatePage(){
+  const language=document.getElementById("language").value;
+  const words=translations[language] || translations.en;
+
+  document.documentElement.lang=language;
+
+  document.querySelectorAll("[data-i18n]").forEach(element=>{
+    const key=element.getAttribute("data-i18n");
+    if(words[key]!==undefined){
+      element.textContent=words[key];
+    }
+  });
+
+  document.querySelectorAll("[data-placeholder]").forEach(element=>{
+    const key=element.getAttribute("data-placeholder");
+    if(words[key]!==undefined){
+      element.placeholder=words[key];
+    }
+  });
+
+  try{
+    localStorage.setItem("ardaasLanguage",language);
+  }catch(error){}
+}
+
+document.getElementById("language").addEventListener("change",translatePage);
+
+/* Restore selected language or use browser language */
+(function(){
+  let savedLanguage="";
+  try{
+    savedLanguage=localStorage.getItem("ardaasLanguage") || "";
+  }catch(error){}
+
+  const browserLanguage=(navigator.language || "en").slice(0,2);
+  const allowed=["en","hi","pa","fr","de","ru"];
+  const selected=allowed.includes(savedLanguage)
+    ? savedLanguage
+    : (allowed.includes(browserLanguage) ? browserLanguage : "en");
+
+  document.getElementById("language").value=selected;
+  translatePage();
+})();
+
+/* WhatsApp application form */
 document.getElementById("applicationForm").addEventListener("submit",function(e){
-e.preventDefault();
+  e.preventDefault();
 
-const name=document.getElementById("name").value.trim();
-const phone=document.getElementById("phone").value.trim();
-const type=document.getElementById("type").value;
-const country=document.getElementById("country").value;
-const education=document.getElementById("education").value;
-const experience=document.getElementById("experience").value;
-const budget=document.getElementById("budget").value;
+  const name=document.getElementById("name").value.trim();
+  const phone=document.getElementById("phone").value.trim();
+  const email=document.getElementById("email").value.trim();
+  const type=document.getElementById("type").value;
+  const country=document.getElementById("country").value;
+  const education=document.getElementById("education").value.trim();
+  const experience=document.getElementById("experience").value.trim();
+  const budget=document.getElementById("budget").value;
 
-const message=
-"ARDAAS IMMIGRATION SERVICE - New Enquiry\n"+
-"Name: "+name+"\n"+
-"Phone: "+phone+"\n"+
-"Service: "+type+"\n"+
-"Country: "+country+"\n"+
-"Education: "+education+"\n"+
-"Experience: "+experience+"\n"+
-"Charges readiness: "+budget;
+  const message=
+    "ARDAAS IMMIGRATION SERVICE - New Enquiry\n"+
+    "Name: "+name+"\n"+
+    "Phone: "+phone+"\n"+
+    "Email: "+email+"\n"+
+    "Service: "+type+"\n"+
+    "Country: "+country+"\n"+
+    "Education: "+education+"\n"+
+    "Experience: "+experience+"\n"+
+    "Charges readiness: "+budget;
 
-window.open("https://wa.me/971556032734?text="+encodeURIComponent(message),"_blank");
+  const url="https://wa.me/971556032734?text="+encodeURIComponent(message);
+  window.open(url,"_blank");
 });
 </script>
 
