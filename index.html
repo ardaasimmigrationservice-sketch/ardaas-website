@@ -884,7 +884,27 @@ const ardaasSupabase = window.supabase.createClient(
   ARDAAS_SUPABASE_URL,
   ARDAAS_SUPABASE_KEY
 );
+async function checkCandidateLogin() {
+  const { data: { session } } = await ardaasSupabase.auth.getSession();
 
+  const loginMessage = document.getElementById("loginMessage");
+  const googleLoginBtn = document.getElementById("googleLoginBtn");
+
+  if (session) {
+    loginMessage.innerHTML =
+      "✅ Login Successful<br>" +
+      "Name: " + (session.user.user_metadata.full_name || session.user.user_metadata.name || "Candidate") +
+      "<br>Email: " + session.user.email;
+
+    googleLoginBtn.textContent = "Logout";
+    googleLoginBtn.onclick = async function () {
+      await ardaasSupabase.auth.signOut();
+      location.reload();
+    };
+  }
+}
+
+checkCandidateLogin();
 document.getElementById("googleLoginBtn").addEventListener("click", async function () {
   document.getElementById("loginMessage").textContent = "Opening Google Login...";
 
