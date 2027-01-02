@@ -862,5 +862,44 @@ document.getElementById("applicationForm").addEventListener("submit",function(e)
 });
 </script>
 
+<!-- ARDAAS CANDIDATE GOOGLE LOGIN -->
+<section id="candidate-login" style="padding:25px;text-align:center;background:#101d38;color:white;border-radius:15px;margin:20px;">
+  <h2>Candidate Login</h2>
+  <p>Continue with your Google account to apply for jobs.</p>
+  <button id="googleLoginBtn" style="padding:13px 24px;border:0;border-radius:8px;background:white;color:#101d38;font-weight:bold;">
+    Continue with Google
+  </button>
+  <p id="loginMessage" style="margin-top:12px;"></p>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const ARDAAS_SUPABASE_URL =
+"https://qfyqrgjnjqkefmbfubqo.supabase.co";
+
+const ARDAAS_SUPABASE_KEY =
+"sb_publishable_l3ZbHgqJ4X1Vf4REhlZnfQ_n7PJ0ao9";
+
+const ardaasSupabase = window.supabase.createClient(
+  ARDAAS_SUPABASE_URL,
+  ARDAAS_SUPABASE_KEY
+);
+
+document.getElementById("googleLoginBtn").addEventListener("click", async function () {
+  document.getElementById("loginMessage").textContent = "Opening Google Login...";
+
+  const { error } = await ardaasSupabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: "https://ardaasimmigrationservice-sketch.github.io/ardaas-website/"
+    }
+  });
+
+  if (error) {
+    document.getElementById("loginMessage").textContent = error.message;
+  }
+});
+</script>
+
 </body>
 </html>
